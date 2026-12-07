@@ -37,11 +37,12 @@ class Take:
 
 def resample(samples: np.ndarray, source_rate: int, target_rate: int) -> np.ndarray:
     """we must resample to ensure the audio is processed at the same rate as the reference clip"""
-    audio = np.asarray(samples, dtype=np.float64)
-    if audio.size == 0 or source_rate == target_rate:
-        return audio
-    target_length = max(1, int(round(audio.size * target_rate / source_rate)))
-    return scipy_resample(audio, target_length)
+    if source_rate == target_rate:
+        return samples
+	
+	# max 1 to avoid division by zero, counting how many samples the same audio needs at the target rate
+    target_length = max(1, int(round(samples.size * target_rate / source_rate)))
+    return scipy_resample(samples, target_length)
 
 
 def waveform_columns(samples: np.ndarray) -> list[float]:

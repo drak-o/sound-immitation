@@ -1,11 +1,8 @@
 """Mean per-frame loudness ratio, as a percentage."""
 
 from __future__ import annotations
-
 import numpy as np
-
 from app.audio import Clip, Take, GENERAL_RATE, resample
-
 
 class Scorer:
     def percent(self, clip: Clip, take: Take) -> float:
@@ -33,4 +30,4 @@ def _loudness(audio: np.ndarray) -> np.ndarray:
     """
     samples_in_10ms = int(GENERAL_RATE * 0.01)
     whole = audio.size // samples_in_10ms * samples_in_10ms # round down to the nearest multiple of samples_in_10ms
-    return np.sum(np.abs(audio[:whole]).reshape(-1, samples_in_10ms), axis=1)
+    return np.sum(np.abs(audio[:whole]).reshape(-1, samples_in_10ms), axis=1) # the equation 1 based solution
